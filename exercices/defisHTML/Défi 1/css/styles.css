@@ -1,0 +1,100 @@
+/* author: Fanny Riedo 11.2024 */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    max-width: 80%;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    background-color: #f4f4f4;
+    padding: 15px;
+    position: relative;
+}
+
+.header-text {
+    flex: 7;
+}
+
+.header-image {
+    flex: 3;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 500px;
+}
+
+.header-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+.code {
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+}
+
+.whitebg{
+    background-color: white;
+    padding: 2px;
+}
+
+.boldred {
+    font-weight: bold;
+    color: mediumvioletred;
+}
+
+#defi {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+}
+
+#sol {
+    background-color: #f4f4f4;
+    padding: 10px;
+    text-align: center;
+}
+
+figure {
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    text-align: center;
+    flex: 1;
+    padding: 10px;
+}
+
+img {
+    max-width: 90%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+#tip {
+    color: mediumvioletred;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+#tip-container {
+    display: none;
+    /* Initially hidden */
+    position: relative;
+    left: 8%;
+    width: 80%;
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#tip-container img {
+    max-width: 100%;
+    height: auto;
+}

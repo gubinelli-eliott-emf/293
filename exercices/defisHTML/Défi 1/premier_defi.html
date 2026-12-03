@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- page créée par Fanny Riedo / novembre 2024 -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemins relatifs #1!</title>
+    <link rel="stylesheet" href="./css/styles.css">
+
+<body>
+    <header>
+        <div class="header-text">
+            <h1>Vous cherchez votre chemin?</h1>
+            <p>Dans une page html, on utilise ce qu'on appelle des chemins pour indiquer l'emplacement de certains
+                fichiers utiles, par exemple les images. Un chemin, c'est une chaîne de caractères qui, dans le code,
+                spécifie l'emplacement du fichier en question (en couleur dans l'exemple qui suit).</p>
+            <p class="code"> <span class="whitebg">&lt img src="<span class="boldred">./ceci/est/un/chemin.jpg</span>"
+                    alt="Exemple de chemin" &gt</span></p>
+            <h2> A vous de jouer!</h2>
+            <p> Ci dessous, 2 images devraient s'afficher, mais le chemin d'une des deux est incorrect! Essayez de le
+                corriger à la ligne 52.</p>
+            <ul>
+                <li>Éditez la source (par exemple depuis notepad++), le chemin en question est à la ligne 44! Vous
+                    pouvez voir le contenu du dossier dans l'image à droite.</li>
+                <li>Sauvez dans l'éditeur, puis rechargez la page dans le navigateur pour voir l'effet! </li>
+            </ul>
+            <p id="tip">INDICE</p>
+            <div id="tip-container">
+                <p>Regardez attentivement l'image à droite qui montre ou se trouve quel fichier. Compare avec le chemin
+                    de l'image 1 qui est correct à la ligne 39!</p>
+            </div>
+        </div>
+        <div class="header-image"><img src="img/folder.png"></div>
+    </header>
+    <section id="defi">
+        <figure>
+            <h2>Image 1</h2>
+            <img src="image1.webp" alt="Image 1" id="img1">
+            <p> Cette image s'affiche sans problème car son chemin est correct! </p>
+        </figure>
+        <figure>
+            <h2>Image 2</h2>
+            <img src="image2.webp" alt="Image 2" id="img2">
+            <p> Saurez-vous corriger le chemin de celle-ci? </p>
+        </figure>
+    </section>
+    <section id="sol">
+        <h2>Bravo!</h2>
+        <p> Vous avez réussi, au <a href="../Défi 2/deuxieme_defi.html">défi suivant</a> qui se trouve dans le
+            dossier Défi 2. Ouvrez le
+            fichier à la fois dans l'éditeur et dans le navigateur. </p>
+    </section>
+    <script src="./js/script.js">
+    </script>
+</body>
+
+</html>
