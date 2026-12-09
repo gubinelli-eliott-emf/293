@@ -42,7 +42,7 @@ ul (unorganized list) est pour créer une liste à puce qui n'est pas classée. 
 </body>
 ```
 #### Tableau
-table sert à structurer et afficher des données tabulaires donc organiser le tableau, tr sert a définir une ligne horizontal dans un tabeau, td sert a inserer une cellule de données standard dans un tableau, th définir une cellule d'en tête dans un tableau pour les tableau. Exemple:
+table sert à structurer et afficher des données tabulaires donc organiser le tableau, tr sert a définir une ligne horizontal dans un tabeau, td sert a inserer une cellule de données standard dans un tableau, th définir une cellule d'en tête dans un tableau pour les tableau. Le tableau est divisé en 2 partie, thead qui est "le titre" du tableau qui fait tout la longueure et tbody qui et le corps. Exemple:
 ```html
 <body>
     <table>
@@ -91,6 +91,7 @@ On peux utiliser `border-collapse` pour coller les cases du tableau. On peux aus
 ```
 ### Balises de structuration de page
 nav sert à aller vers d'autres pages ou vers des parties de la page elle-même via des liens. div n'a pas de réel signification, il peut être utilisé avec `class`, `lang` et `title`. header représente le contenu introductif associé à l'élément de structuration ou à l'élément racine de structuration qui lui est le plus proche. footer est le pied de page, il est utilisé a mettre des infos sur l'auteur... main execute le header, le footer et les potentiels aside. section représente une section générique d'un document, regroupe des éléments du même thême. p définit un paragraphe de texte. article représente un contenu autonome et indépendant qui pourrait être distribué ou réutilisé séparément. aside sert à afficher des notes complémentaire des encadrés ou des barres latérales. blockquote définit une citation longue venant d'une source externe.
+![schéma](schéma_structure.png)
 ### Balises de liens et médias
 a sert a créer des liens hypertextes en html, on peut l'associer à une photo ou un texte exemple:
 ```html
@@ -113,7 +114,7 @@ audio sert à inserer un son. On peut ajouter `controls` affiche le lecteur audi
     <audio controls> <source src="musique.mp3" type="audio/mpeg"> </source>
 </body>
 ```
-video est exactement la même chose mais pour les vidéos. controls affiche les boutons de lecture, width fixe les dimentions en pixel, poster affiche une image d'aperçu de la vidéo. Exemple:
+video est exactement la même chose mais pour les vidéos. `controls` affiche les boutons de lecture, `width` fixe les dimentions en pixel, `poster` affiche une image d'aperçu de la vidéo. Exemple:
 ```html
 <body>
     <video controls width="640" poster="miniature.jpg"> <source src="film.mp4" type="video/mp4"> </source>
@@ -142,7 +143,16 @@ video est exactement la même chose mais pour les vidéos. controls affiche les 
 ### Présentation du langage JS et des concepts clés
 ## Validation / W3C
 ### Présentation du W3C
-_Exemple : sa mission / le fondateur / principes de base / statut de l'organisation / quelques membres_
+W3C sert à définir les standards ouverts du Web pour qu'il reste compatible, accessible et interopérable sur tous les appareils et navigateurs. Il a été fondé par Tim Berners-Lee. La vision de W3C est basée sur 4 valeurs fondamentales du Web. Son statut est organisme international de standardisation à but non lucratif et qui est tout simplement une organisation indépenante dont le but est d'élaborer et de publier des normes techniques, industrielles ou commerciales.
+
+Les 7 membres choisis:
+Google LLC: car ils ont développer chrome
+Apple Inc: car ils ont développer safari
+Microsoft Corporation: car ils sont en charge d'éditer edge
+Mozilla: s'occupe de Firefox et Gecko
+Inra: membre fondateur de W3C
+Igalia: qui s'occupe de logiciel libre
+Fraunhofer Gesellschaft: plus grande organisation de recherches appliquées en Europe
 ### Outil de validation
 _validateur W3C_
 ## Publication
