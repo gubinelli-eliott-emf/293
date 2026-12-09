@@ -1,0 +1,36 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+    font-size: 3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+nav {
+    background-color: #afd7ee;
+    display: flex;
+    justify-content: space-around;
+}
+
+nav div {
+    padding: 20px;
+}
+
+#menuActif {
+    background-color: #029bf3;
+}
+
+
+article {
+    margin: 50px;
+    display: flex;
+    align-items: center;
+}
+
+img {
+    margin-right: 50px;
+    margin-left: 50px;
+}

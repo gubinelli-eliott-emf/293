@@ -139,10 +139,10 @@ pour activer un fichier CSS à un fichier htmls, il faut alles dans le head du h
 les éléments inline se place sur la même ligne, il n'y a pas de retoure à la ligne, comme a, img, audio... Cela peut être changé dans le fichier CSS en faisant:
 ```css
 a{
-    display: block;
+    display: inline-block;
 }
 ```
-inline-block, block
+block est le contraire et inline-block est un mélange des 2
 #### En-tête 
 #### Fichier 
 ### Sélecteurs
@@ -154,7 +154,15 @@ h1 {
 }
 ```
 Là, je choisis tout les h1 et je leurs applique la couleur aqua.
-_span, em, strong_
+span est un peut comme classe il permet de d'appliquer des styles à un éléments mais cette fois directement dans un texte il s'utilise comme classe en css et se déclare comme ça pour exemple:
+```html
+<body>
+    <p>
+        Le prix est de <span class="promo">19.90 CHF</span> au lieu de 29.90 CHF.
+    </p>
+</body>
+```
+em et strong sont pour mettre en italique (em) et en gras (strong) dans un bout du texte, il se met comme span dans un texte(p, h1...)
 #### Identifiants
 les identifiant servent pour choisir qu'une seule balise  et qui la plupart du temps sur un élément unique comme une image. il ne peux être utilisé qu'une fois et se déclare comme ça dans le html:
 ```html
@@ -206,13 +214,70 @@ ensuite il y a le sélécteur universel (*) qui sert à tout séléctionner.
     color: blue;
 }
 ```
-a b, a + b
+a b permet de par exemple appliquer le style que sur un élément dans p et dans em, on écrirat donc:
+```css
+p em {
+    text-align: right;
+}
+```
+a + b sert à par exemple appliquer le style à la première balise p après h3, on notera alors:
+```css
+h3 + p {
+    color: black;
+}
+```
 ### Polices
+pour choisir la police d'écriture il faut farie dans le css (sans sérif désigne qu'il n'y a pas de barres aux éxtrémité des caractères, on peut aussi mettre sérif):
+```css
+body {
+    font-family: arial, Helvetica, sans-serif;
+}
+```
 ### Unités et tailles
+pour déclarer la taille d'un élément il faut faire:
+```css
+body {
+    font-size: 3px;
+}
+```
+Pour la taille, il est possible de choisir des px (pixels), rem (root em), em (relatif à la taille de police de l'élément parent) et avec des unités réels comme cm.
 #### Unités relatives
+il y a rem (taille de la police de la page), em (taille de police du parent), ch (largeur d'un caractère), % (pourcentage de la largeur ou hauteur du bloc parent), vw (largeur de la fenêtre), vh / dvh (hauteur de la fenêtre)
 #### Unités absolues
+px (pixels), cm / mm / in (pouces), pt (points), pc (picas)
 ### Codification des couleurs
+hexadécimal (#RRVVBB), RGB / GVB ex: rgb(255, 0, 0), HSL / TSL (0 à 360°, avec saturation en % et luminosité en %) ou alors les noms de couleures. On déclare comme ça et on peut faire des dégradés
+```css
+body {
+    background: linear-gradient(90deg, #8360c3, aqua);
+}
+
+h1 {
+    color: #9370DB
+}
+```
 ### Flexbox
+pour que les flex marche il faut commencer par:
+```css
+body {
+    display: flex;
+}
+```
+ensuite il y a flex-direction qui peut être suivi de row pour aller de gauche à droite, row-reverse pour aller de droite à gauche, column pour aller de haut en bas et column-reverse pour aller de bas en haut:
+```css
+body {
+    display: flex;
+    flex-direction: row;
+}
+```
+il y a flex-wrap qui peux être suivi de nowrap pour ne pas passer à la prochaine ligne, wrap pour passer à la prochaine ligne et wrap-reverse pour faire l'inverse:
+```css
+body {
+    display: flex;
+    flex-wrap: nowrap;
+}
+```
+
 ### Mediaqueries
 ### Variables CSS
 ## Javascript
@@ -239,3 +304,4 @@ _validateur W3C_
 ## Lexique
 _élément, balise, attribut, propriété, valeur,..._
 ## Sources
+https://openclassrooms.edu/fr/courses/1603881-creez-votre-site-web-avec-html5-et-css3/8061278-integrez-le-css-dans-la-page-html
