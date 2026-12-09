@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alignement CSS – inline, block et centrage</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-head">
+    <div class="top-title">
+      <h1>Alignement en CSS</h1>
+      <p class="sub">Module 293 · éléments <em>inline</em> / <em>block</em> · alignement horizontal et vertical</p>
+      <p class="credit">Application réalisée grâce à Claude IA pour l'EMF</p>
+    </div>
+    <img class="logo-emf" src="images/logoEMF.png" alt="EMF – École des métiers Fribourg, Informatique">
+  </div>
+  <nav>
+    <a href="#s1">1. Inline &amp; block</a>
+    <a href="#s2">2. Horizontal</a>
+    <a href="#s3">3. Vertical</a>
+    <a href="#s4">4. Flexbox</a>
+    <a href="#s5">5. Aide-mémoire</a>
+    <a href="#s6">6. Quiz</a>
+    <a href="#s7">7. Défis</a>
+  </nav>
+  <div class="legend">
+    Code couleur des contours :
+    <span class="lg lg-block">block</span>
+    <span class="lg lg-inline">inline</span>
+    <span class="lg lg-ib">inline-block</span>
+    <span class="lg lg-flex">flex</span>
+    <label class="switch"><input type="checkbox" id="toggleBoxes" checked> afficher les contours</label>
+  </div>
+</header>
+
+<main class="show-boxes" id="main">
+
+<!-- =========================================================
+     1. INLINE / BLOCK / INLINE-BLOCK
+     ========================================================= -->
+<section id="s1">
+  <h2><span class="num">1</span> Les éléments inline et block</h2>
+
+  <div class="theory">
+    <div>
+      <h3>Éléments <span class="t-inline">inline</span></h3>
+      <p>Mis <strong>à la suite</strong> sur la même ligne (si la place le permet), comme des mots dans une phrase.</p>
+      <ul>
+        <li>texte : <code>&lt;a&gt;</code> <code>&lt;span&gt;</code> <code>&lt;strong&gt;</code> <code>&lt;em&gt;</code>…</li>
+        <li>médias : <code>&lt;img&gt;</code> <code>&lt;video&gt;</code> <code>&lt;iframe&gt;</code>…</li>
+        <li>formulaires : <code>&lt;input&gt;</code> <code>&lt;label&gt;</code> <code>&lt;button&gt;</code> <code>&lt;select&gt;</code>…</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Éléments <span class="t-block">block</span></h3>
+      <p>Commencent <strong>sur une nouvelle ligne</strong> et prennent <strong>toute la largeur</strong> disponible.</p>
+      <ul>
+        <li>structure : <code>&lt;div&gt;</code> <code>&lt;p&gt;</code> <code>&lt;h1-h6&gt;</code> <code>&lt;header&gt;</code> <code>&lt;section&gt;</code>…</li>
+        <li>listes / tables : <code>&lt;ul&gt;</code> <code>&lt;ol&gt;</code> <code>&lt;table&gt;</code>…</li>
+        <li>divers : <code>&lt;form&gt;</code> <code>&lt;blockquote&gt;</code> <code>&lt;hr&gt;</code> <code>&lt;pre&gt;</code>…</li>
+      </ul>
+    </div>
+  </div>
+  <p>Ce comportement par défaut se <strong>redéfinit</strong> avec la propriété <code>display</code>. C'est la <em>première question</em> à se poser avant d'aligner quoi que ce soit : <strong>quel est le <code>display</code> de l'élément ?</strong></p>
+
+  <!-- Demo 1.1 -->
+  <article class="demo" id="d-display">
+    <h3>Démo 1.1 – Changer le <code>display</code></h3>
+    <div class="controls">
+      <label><code>p</code> { display:
+        <select data-target=".x-p" data-prop="display">
+          <option value="" data-note="Le &lt;p&gt; est block par défaut : il occupe toute la largeur et force un retour à la ligne avant et après lui.">(défaut : block)</option>
+          <option value="inline" data-note="Le &lt;p&gt; devient inline : il se place dans le flux du texte, à la suite de ses voisins, comme un simple &lt;span&gt;.">inline</option>
+          <option value="inline-block" data-note="inline-block : le &lt;p&gt; reste sur la ligne mais se comporte comme une boîte (largeur = son contenu).">inline-block</option>
+        </select> }
+      </label>
+      <label><code>span</code> { display:
+        <select data-target=".x-span" data-prop="display">
+          <option value="" data-note="Le &lt;span&gt; est inline par défaut : il suit le texte.">(défaut : inline)</option>
+          <option value="block" data-note="Le &lt;span&gt; devient block : il passe sur sa propre ligne et prend toute la largeur.">block</option>
+          <option value="inline-block" data-note="inline-block : toujours dans la ligne, mais il devient dimensionnable.">inline-block</option>
+          <option value="none" data-note="display:none : l'élément disparaît complètement, il ne prend plus aucune place.">none</option>
+        </select> }
+      </label>
+      <label><code>img</code> { display:
+        <select data-target=".x-img" data-prop="display">
+          <option value="" data-note="L'image est inline par défaut : elle se pose sur la ligne de texte, comme un gros caractère.">(défaut : inline)</option>
+          <option value="block" data-note="L'image en block : elle se retrouve seule sur sa ligne (exemple de la slide 12).">block</option>
+        </select> }
+      </label>
+      <label class="chk"><input type="checkbox" data-target=".x-span" data-css="width:220px;height:50px;margin:20px;padding:6px;background:#fff3c4"
+        data-note-on="On donne width, height, margin et padding au span. En inline : width/height sont IGNORÉS, les marges verticales n'ont pas d'effet et le padding vertical déborde sans repousser les lignes. Essaie avec inline-block ou block !"
+        data-note-off="Dimensions retirées."> donner <code>width / height / margin / padding</code> au <code>span</code></label>
+    </div>
+    <div class="stage s-flow">
+      <p class="x-p" data-badge>Je suis un paragraphe &lt;p&gt;.</p>
+      Texte libre avant <span class="x-span" data-badge>un &lt;span&gt;</span> puis un <a href="#" data-badge>lien &lt;a&gt;</a> et une image
+      <img class="x-img" src="images/photo.svg" alt="paysage" data-badge> et encore <strong data-badge>du texte en gras</strong>.
+      <div class="x-div" data-badge>Je suis une &lt;div&gt;.</div>
+      <p data-badge>Second paragraphe &lt;p&gt; : le texte reprend ici sur plusieurs mots pour former une ligne assez longue qui va probablement se replier.</p>
+    </div>
+    <p class="note">Change les valeurs et observe les contours colorés.</p>
+    <pre class="code"></pre>
+  </article>
+
+  <!-- Demo 1.2 -->
+  <article class="demo" id="d-ib">
+    <h3>Démo 1.2 – Pourquoi <code>inline-block</code> ? (exemple : un menu)</h3>
+    <div class="controls">
+      <label><code>nav a</code> { display:
+        <select data-target=".x-menu a" data-sel="nav a" data-prop="display">
+          <option value="" data-note="inline : le padding vertical (12px) déborde et chevauche le texte au-dessus/au-dessous ; les marges verticales n'écartent rien.">inline</option>
+          <option value="inline-block" data-note="inline-block : les liens restent côte à côte, mais padding et marges sont pleinement respectés, la ligne s'agrandit. C'est l'hybride idéal pour des boutons.">inline-block</option>
+          <option value="block" data-note="block : chaque lien passe à la ligne et prend toute la largeur → menu vertical.">block</option>
+        </select> }
+      </label>
+      <label class="chk"><input type="checkbox" checked data-target=".x-menu a" data-sel="nav a" data-css="padding:12px 16px;margin:10px 4px"> <code>padding:12px 16px; margin:10px 4px</code></label>
+    </div>
+    <div class="stage">
+      <p class="muted">Texte au-dessus du menu, juste pour voir s'il est recouvert.</p>
+      <nav class="x-menu"><a href="#">Accueil</a> <a href="#">Cours</a> <a href="#">Exercices</a> <a href="#">Contact</a></nav>
+      <p class="muted">Texte en dessous du menu, idem.</p>
+    </div>
+    <p class="note">Commence avec <code>inline</code> et regarde le chevauchement.</p>
+    <pre class="code"></pre>
+  </article>
+
+  <h3>Récapitulatif (slide 13)</h3>
+  <div class="table-wrap">
+  <table class="recap">
+    <thead><tr><th>display</th><th>Dans la ligne</th><th>width / height</th><th>margin / padding</th><th>Effet principal</th><th>Comment l'aligner ?</th></tr></thead>
+    <tbody>
+      <tr><td><span class="t-inline">inline</span></td><td>Reste dans la ligne, posé sur la <em>baseline</em> du texte</td><td>❌ ignorés</td><td>✅ padding (visuel)<br>❌ marges verticales</td><td>Élément « texte », fluide</td><td>↔ <code>text-align</code> sur le <strong>parent</strong><br>↕ <code>vertical-align</code> sur <strong>l'élément</strong></td></tr>
+      <tr><td><span class="t-block">block</span></td><td>Passe à la ligne, prend toute la largeur</td><td>✅</td><td>✅ partout</td><td>Élément « bloc », structure la page</td><td>↔ <code>width</code> + <code>margin: auto</code><br>↕ flexbox / position</td></tr>
+      <tr><td><span class="t-ib">inline-block</span></td><td>Reste dans la ligne mais dimensionnable</td><td>✅</td><td>✅ partout</td><td>Hybride : inline dehors, block dedans</td><td>Comme un inline : <code>text-align</code> (parent) et <code>vertical-align</code> (lui-même)</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- =========================================================
+     2. HORIZONTAL
+     ========================================================= -->
+<section id="s2">
+  <h2><span class="num">2</span> L'alignement horizontal</h2>
+  <div class="rule">
+    <p><strong>Règle d'or :</strong></p>
+    <ul>
+      <li>un <span class="t-block">bloc</span> s'aligne avec ses <strong>marges</strong> (<code>margin: auto</code>) – à condition d'avoir une <strong>largeur</strong> ;</li>
+      <li>du contenu <span class="t-inline">inline</span> s'aligne grâce au <strong>parent</strong> avec <code>text-align</code>.</li>
+      <li>pour aligner <strong>plusieurs éléments</strong> côte à côte : flexbox, voir le <a href="#s4">chapitre 4</a>.</li>
+    </ul>
+  </div>
+
+  <!-- 2.1 margin auto -->
+  <article class="demo" id="d-margin">
+    <h3>2.1 – Bloc : <code>width</code> + <code>margin: auto</code></h3>
+    <div class="controls">
+      <div class="presets">
+        <button data-preset='{"w":"300px","ml":"auto","mr":"auto"}'>Centrer</button>
+        <button data-preset='{"w":"300px","ml":"0","mr":"auto"}'>À gauche</button>
+        <button data-preset='{"w":"300px","ml":"auto","mr":"0"}'>À droite</button>
+        <button data-preset='{"w":"","ml":"auto","mr":"auto"}'>Piège : sans largeur</button>
+      </div>
+      <label>width:
+        <select data-id="w" data-target=".x-bloc" data-sel=".bloc" data-prop="width">
+          <option value="" data-note="Sans largeur (width:auto), un bloc occupe déjà 100% de la place : il n'y a plus d'espace libre à répartir, donc margin:auto n'a AUCUN effet visible.">auto (défaut)</option>
+          <option value="300px" data-note="Avec une largeur fixe, il reste de l'espace libre que les marges auto peuvent se partager.">300px</option>
+          <option value="50%" data-note="Une largeur en % fonctionne aussi.">50%</option>
+          <option value="fit-content" data-note="fit-content : le bloc prend la largeur de son contenu – pratique pour centrer un bloc sans connaître sa taille.">fit-content</option>
+        </select>
+      </label>
+      <label>margin-left:
+        <select data-id="ml" data-target=".x-bloc" data-sel=".bloc" data-prop="margin-left">
+          <option value="0" data-note="margin-left:0 → le bloc est collé à gauche.">0</option>
+          <option value="auto" data-note="margin-left:auto → la marge gauche « absorbe » tout l'espace libre (si margin-right vaut 0, le bloc est poussé à droite).">auto</option>
+          <option value="40px">40px</option>
+        </select>
+      </label>
+      <label>margin-right:
+        <select data-id="mr" data-target=".x-bloc" data-sel=".bloc" data-prop="margin-right">
+          <option value="0">0</option>
+          <option value="auto" data-note="Deux marges auto se partagent l'espace libre à parts égales → le bloc est centré.">auto</option>
+          <option value="40px">40px</option>
+        </select>
+      </label>
+    </div>
+    <div class="stage">
+      <div class="bloc x-bloc" data-badge>.bloc (div)</div>
+    </div>
+    <p class="note">Utilise les boutons ou les listes.</p>
+    <pre class="code"></pre>
+  </article>
+
+  <!-- 2.2 text-align -->
+  <article class="demo" id="d-textalign">
+    <h3>2.2 – Inline : <code>text-align</code> sur le parent</h3>
+    <div class="controls">
+      <label><code>.parent</code> { text-align:
+        <select data-target=".x-parent" data-sel=".parent" data-prop="text-align">
+          <option value="left" data-note="left : valeur par défaut (pour le français).">left</option>
+          <option value="center" data-note="center : TOUT le contenu inline (texte, liens, images, boutons, inline-block) est centré, ligne par ligne. Remarque : la div enfant n'est pas centrée, mais son TEXTE l'est (text-align est hérité) !">center</option>
+          <option value="right" data-note="right : tout le contenu inline est aligné à droite.">right</option>
+          <option value="justify" data-note="justify : les mots s'étirent pour remplir chaque ligne (sauf la dernière).">justify</option>
+        </select> }
+      </label>
+    </div>
+    <div class="stage x-parent" data-badge>
+      Du texte, <a href="#">un lien</a>, <img src="images/icone.svg" alt="icône"> une icône, <button type="button">un bouton</button>
+      <span class="ib-box">inline-block</span>
+      puis encore du texte, <a href="#">un deuxième lien</a>, <img src="images/icone.svg" alt="icône"> une autre icône,
+      <button type="button">un autre bouton</button> <span class="ib-box">inline-block 2</span>
+      <strong>du gras</strong>, <em>de l'italique</em>, <code>du code</code>,
+      <img src="images/icone.svg" alt="icône"> <img src="images/icone.svg" alt="icône"> deux icônes,
+      <button type="button">bouton 3</button> <span class="ib-box">inline-block 3</span>
+      et quelques mots de plus pour finir ce groupe.
+      <div class="child-block" data-badge>Div enfant (block, width 60%) : elle ne bouge pas… mais son texte hérite de text-align.</div>
+      Ce paragraphe est volontairement long pour illustrer l'effet de justify : lorsque le texte occupe plusieurs lignes dans le parent, le navigateur agrandit les espaces entre les mots afin que chaque ligne touche exactement les deux bords du cadre, à gauche comme à droite. Observez le bord droit : avec left il est irrégulier, avec justify il devient parfaitement droit. Seule la toute dernière ligne reste alignée à gauche, car justify ne l'étire jamais.
+    </div>
+    <p class="note">⚠ <code>text-align</code> n'aligne pas les blocs enfants, seulement le contenu <em>inline</em> des lignes.</p>
+    <pre class="code"></pre>
+  </article>
+
+  <!-- 2.3 piège image -->
+  <article class="demo" id="d-imgpiege">
+    <h3>2.3 – Piège classique : centrer une image</h3>
+    <div class="controls">
+      <label><code>text-align:center</code> appliqué sur :
+        <select data-target=".x-figparent" data-sel=".cadre" data-prop="text-align">
+          <option value="" data-note="Rien n'est appliqué au parent.">(rien sur le parent)</option>
+          <option value="center" data-note="Sur le PARENT : l'image inline est centrée comme un mot. ✅">le parent .cadre</option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" data-target=".x-figimg" data-sel="img" data-css="text-align:center"
+        data-note-on="text-align sur l'IMAGE elle-même : aucun effet ! text-align aligne le CONTENU d'un bloc, or une image n'a pas de contenu texte. ❌"> <code>text-align:center</code> sur l'<code>img</code></label>
+      <label><code>img</code> { display:
+        <select data-target=".x-figimg" data-sel="img" data-prop="display">
+          <option value="">inline (défaut)</option>
+          <option value="block" data-note="L'image est devenue un BLOC : text-align du parent ne la concerne plus ! Il faut alors utiliser margin: 0 auto (et elle a déjà une largeur : celle de l'image).">block</option>
+        </select> }
+      </label>
+      <label class="chk"><input type="checkbox" data-target=".x-figimg" data-sel="img" data-css="margin-left:auto;margin-right:auto"
+        data-note-on="margin: 0 auto ne fonctionne que si l'image est en display:block. En inline, les marges auto valent 0."> <code>margin: 0 auto</code> sur l'<code>img</code></label>
+    </div>
+    <div class="stage x-figparent" data-badge>
+      <img class="x-figimg" src="images/photo.svg" alt="paysage" data-badge>
+    </div>
+    <p class="note">Objectif : centrer l'image. Il existe deux bonnes combinaisons, trouve-les !</p>
+    <pre class="code"></pre>
+  </article>
+
+  <!-- 2.4 absolute -->
+  <article class="demo" id="d-absh">
+    <h3>2.4 – Position absolue : <code>left: 50%</code> + <code>transform</code></h3>
+    <div class="controls">
+      <label><code>.enfant</code> { left:
+        <select data-target=".x-absh" data-sel=".enfant" data-prop="left">
+          <option value="0">0</option>
+          <option value="50%" data-note="left:50% place le BORD GAUCHE de l'enfant au milieu… l'élément est donc décalé vers la droite !">50%</option>
+          <option value="">auto</option>
+        </select> }
+      </label>
+      <label class="chk"><input type="checkbox" data-target=".x-absh" data-sel=".enfant" data-css="transform:translateX(-50%)"
+        data-note-on="translateX(-50%) recule l'élément de la moitié de SA PROPRE largeur. Combiné avec left:50% → parfaitement centré, même sans connaître sa taille. (Avec left:0 ou auto, l'élément sort à gauche du parent !)"> <code>transform: translateX(-50%)</code></label>
+      <label class="chk"><input type="checkbox" data-target=".x-absh" data-sel=".enfant" data-css="right:0"
+        data-note-on="right:0 avec left:auto → l'enfant est collé à droite du parent positionné. Avec left:0 → les deux bords sont fixés : sans width, l'enfant est étiré et prend toute la largeur du parent ! (Avec left:50% → il occupe la moitié droite.)"> <code>right: 0</code></label>
+    </div>
+    <div class="stage rel tall-s">
+      <div class="abs x-absh" data-badge>.enfant</div>
+      <div class="mid-v"></div>
+    </div>
+    <p class="note">La ligne pointillée marque le centre du parent (qui est en <code>position: relative</code>).</p>
+    <pre class="code"></pre>
+  </article>
+</section>
+
+<!-- =========================================================
+     3. VERTICAL
+     ========================================================= -->
+<section id="s3">
+  <h2><span class="num">3</span> L'alignement vertical</h2>
+  <div class="rule">
+    <p><strong>Règle d'or :</strong></p>
+    <ul>
+      <li>pour du contenu <span class="t-inline">inline</span> / <span class="t-ib">inline-block</span> : <code>vertical-align</code> se met sur <strong>l'élément lui-même</strong> (l'enfant) et l'aligne <strong>par rapport à la ligne de texte</strong>, pas par rapport au parent ;</li>
+      <li>pour un <span class="t-block">bloc</span> : <code>vertical-align</code> ne fait <strong>rien</strong>. On utilise <strong>flexbox</strong> (voir le <a href="#s4">chapitre 4</a>) ou la <strong>position absolue</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- 3.1 vertical-align -->
+  <article class="demo" id="d-valign">
+    <h3>3.1 – Inline : <code>vertical-align</code> sur l'enfant</h3>
+    <div class="controls">
+      <label><code>.item</code> (l'icône) { vertical-align:
+        <select data-target=".x-vitem" data-sel=".item" data-prop="vertical-align">
+          <option value="baseline" data-note="baseline (défaut) : le BAS de l'image est posé sur la ligne de base du texte (la ligne sur laquelle « s'assoient » les lettres sans jambage).">baseline</option>
+          <option value="middle" data-note="middle : le milieu de l'élément est aligné sur le milieu des minuscules du parent. Le classique pour icône + texte.">middle</option>
+          <option value="top" data-note="top : le haut de l'élément est aligné sur le haut de la LIGNE entière (la ligne est aussi haute que son plus grand élément).">top</option>
+          <option value="bottom" data-note="bottom : le bas de l'élément est aligné sur le bas de la ligne entière.">bottom</option>
+          <option value="text-top" data-note="text-top : haut de l'élément = haut du texte du parent.">text-top</option>
+          <option value="text-bottom" data-note="text-bottom : bas de l'élément = bas du texte du parent (sous les jambages).">text-bottom</option>
+          <option value="super" data-note="super : comme un exposant.">super</option>
+          <option value="sub" data-note="sub : comme un indice.">sub</option>
+          <option value="-10px" data-note="Une longueur : décalage par rapport à la baseline (négatif = vers le bas).">-10px</option>
+        </select> }
+      </label>
+    </div>
+    <div class="stage valign-line">
+      <span class="baseline-mark"></span>
+      <span class="big">Xgy</span> texte <img class="x-vitem" src="images/icone.svg" alt="icône" data-badge> normal
+      <span class="tall-ib" data-badge>grand<br>inline-block</span> fin.
+    </div>
+    <p class="note">La ligne rouge indique la <em>baseline</em>. Le grand <code>inline-block</code> agrandit la hauteur de la ligne (utile pour voir <code>top</code>/<code>bottom</code>).</p>
+    <pre class="code"></pre>
+  </article>
+
+  <!-- 3.2 piège vertical-align sur bloc -->
+  <article class="demo" id="d-vpiege">
+    <h3>3.2 – Piège : <code>vertical-align</code> sur un bloc… ne fait rien</h3>
+    <div class="controls">
+      <label class="chk"><input type="checkbox" data-target=".x-vparent" data-sel=".parent" data-css="vertical-align:middle"
+        data-note-on="vertical-align:middle sur un bloc (div de 160px de haut) : aucun effet ! La propriété ne s'applique qu'aux éléments inline, inline-block… et aux cellules de tableau."> <code>vertical-align: middle</code> sur le parent</label>
+      <label><code>.parent</code> { display:
+        <select data-target=".x-vparent" data-sel=".parent" data-prop="display">
+          <option value="">block (défaut)</option>
+          <option value="table-cell" data-note="display:table-cell : le parent se comporte comme une cellule &lt;td&gt;. Là, vertical-align:middle centre verticalement TOUT son contenu ! (ancienne technique, encore valable). Attention : une cellule ne prend plus 100% de la largeur.">table-cell</option>
+          <option value="flex" data-note="display:flex : vertical-align n'a pas d'effet sur un conteneur flex ; il faut align-items:center (voir 4.2).">flex</option>
+        </select> }
+      </label>
+    </div>
+    <div class="stage">
+      <div class="vparent x-vparent" data-badge>Je voudrais être centré verticalement dans ce cadre de 160px.</div>
+    </div>
+    <p class="note">Coche la case, puis essaie <code>table-cell</code>.</p>
+    <pre class="code"></pre>
+  </article>
+
+  <!-- 3.3 espace sous l'image -->
+  <article class="demo" id="d-gap">
+    <h3>3.3 – Cas réel : l'espace mystérieux sous une image</h3>
+    <div class="controls">
+      <label>Correction :
+        <select data-target=".x-gapimg" data-sel="img" data-prop="vertical-align">
+          <option value="" data-note="L'image est inline et posée sur la baseline. Sous la baseline, la ligne réserve la place des jambages (g, p, y) → un espace vide de quelques pixels apparaît sous l'image.">aucune (baseline)</option>
+          <option value="bottom" data-note="vertical-align:bottom (ou middle/top) : l'image n'est plus posée sur la baseline → l'espace disparaît.">vertical-align: bottom</option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" data-target=".x-gapimg" data-sel="img" data-css="display:block"
+        data-note-on="display:block : plus de ligne de texte du tout → plus d'espace. Solution la plus courante pour les images de mise en page."> <code>display: block</code></label>
+    </div>
+    <div class="stage">
+      <div class="gapbox" data-badge><img class="x-gapimg" src="images/photo.svg" alt="paysage" data-badge></div>
+    </div>
+    <p class="note">Observe le bas du cadre gris autour de l'image.</p>
+    <pre class="code"></pre>
+  </article>
+
+  <!-- 3.4 line-height -->
+  <article class="demo" id="d-lh">
+    <h3>3.4 – Une seule ligne de texte : <code>line-height</code> = <code>height</code></h3>
+    <div class="controls">
+      <label><code>.bouton</code> { height:60px; line-height:
+        <select data-target=".x-lh" data-sel=".bouton" data-prop="line-height">
+          <option value="" data-note="Le texte est en haut de la boîte de 60px.">normal</option>
+          <option value="60px" data-note="line-height = hauteur de la boîte : le texte est réparti au milieu de la ligne → centré verticalement. Astuce simple pour boutons, badges, barres de menu…">60px</option>
+        </select> }
+      </label>
+      <label class="chk"><input type="checkbox" data-target=".x-lh" data-sel=".bouton" data-css="width:130px"
+        data-note-on="Le texte passe sur 2 lignes. Avec line-height:60px, chaque ligne fait 60px → 120px dans une boîte de 60px, ça déborde ! Cette astuce ne marche QUE pour une seule ligne (solution en 3.5)."> réduire la largeur (2 lignes)</label>
+    </div>
+    <div class="stage">
+      <div class="bouton x-lh" data-badge>Texte du bouton allongé</div>
+    </div>
+    <p class="note"></p>
+    <pre class="code"></pre>
+  </article>
+
+  <!-- 3.5 plusieurs lignes : solutions -->
+  <article class="demo" id="d-multiline">
+    <h3>3.5 – Plusieurs lignes de texte : <code>padding</code> sans hauteur fixe</h3>
+    <div class="controls">
+      <label class="chk"><input type="checkbox" checked data-target=".x-ml" data-sel=".bouton" data-css="width:130px"
+        data-note-off="Largeur 260px : le texte tient sur une ligne."
+        data-note-on="Largeur 130px : le texte passe sur 2 lignes."> réduire la largeur (2 lignes)</label>
+      <label class="chk"><input type="checkbox" data-target=".x-ml" data-sel=".bouton" data-css="line-height:60px"
+        data-note-on="L'astuce de 3.4 : chaque ligne fait 60px → 120px de texte dans une boîte de 60px, ça déborde. À décocher !"> <code>line-height: 60px</code> (astuce 3.4)</label>
+      <label class="chk"><input type="checkbox" data-target=".x-ml" data-sel=".bouton" data-css="height:auto;padding:12px 8px"
+        data-note-on="Solution : ne pas fixer la hauteur. Le padding crée le même espace en haut et en bas → le texte est centré et la boîte grandit avec lui. Souvent le plus simple pour un bouton."> <code>height:auto; padding:12px 8px</code></label>
+    </div>
+    <div class="stage">
+      <div class="bouton x-ml" data-badge>Texte du bouton allongé</div>
+    </div>
+    <p class="note">Coche <code>line-height</code> pour revoir le problème, décoche-le, puis essaie la solution avec <code>padding</code>.</p>
+    <pre class="code"></pre>
+    <p class="muted">➜ Si la hauteur doit rester fixe, on utilise flexbox : voir le <a href="#s4">chapitre 4</a>.</p>
+  </article>
+
+  <!-- 3.6 absolute vertical -->
+  <article class="demo" id="d-absv">
+    <h3>3.6 – Bloc : position absolue (principe 1 de la slide 20)</h3>
+    <div class="controls">
+      <label class="chk"><input type="checkbox" checked data-target=".x-absparent" data-sel=".parent" data-css="position:relative"
+        data-note-off="Sans position:relative sur le parent, l'enfant absolu se positionne par rapport au premier ANCÊTRE positionné (ici le grand cadre de la démo) – ou la page entière s'il n'y en a pas !"
+        data-note-on="Le parent est le repère de positionnement."> <code>position: relative</code> sur le parent</label>
+      <label><code>.enfant</code> { top:
+        <select data-target=".x-absv" data-sel=".enfant" data-prop="top">
+          <option value="0">0</option>
+          <option value="50%" data-note="top:50% place le BORD HAUT de l'enfant au milieu : il est trop bas.">50%</option>
+          <option value="calc(50% - 30px)" data-note="Hauteur connue (60px) : on recule de la moitié → centré. Fonctionne, mais casse si la hauteur change.">calc(50% - 30px)</option>
+          <option value="auto">auto</option>
+        </select> }
+      </label>
+      <label class="chk"><input type="checkbox" data-target=".x-absv" data-sel=".enfant" data-css="transform:translateY(-50%)"
+        data-note-on="translateY(-50%) recule de la moitié de SA propre hauteur. Avec top:50%, centrage parfait, même hauteur inconnue."> <code>transform: translateY(-50%)</code></label>
+      <label class="chk"><input type="checkbox" data-target=".x-absv" data-sel=".enfant" data-css="bottom:0"
+        data-note-on="bottom:0 avec top:auto → l'enfant est collé en bas. Avec top:0 ou 50% → aucun effet : l'enfant a une hauteur FIXE (60px), il ne peut pas s'étirer, donc bottom est ignoré et top l'emporte. (Comparer avec 2.4 : sans width, left:0 + right:0 étire l'élément.)"> <code>bottom: 0</code></label>
+    </div>
+    <div class="stage rel outer-stage">
+      <span class="tag-outer">ancêtre positionné</span>
+      <div class="absparent x-absparent" data-badge>
+        <div class="abs-v x-absv" data-badge>.enfant (60px)</div>
+      </div>
+    </div>
+    <p class="note"></p>
+    <pre class="code"></pre>
+  </article>
+
+</section>
+
+<!-- =========================================================
+     4. FLEXBOX : HORIZONTAL ET VERTICAL
+     ========================================================= -->
+<section id="s4">
+  <h2><span class="num">4</span> Flexbox : alignement horizontal et vertical</h2>
+  <div class="rule">
+    <p><strong>Règle d'or :</strong></p>
+    <ul>
+      <li>on écrit <code>display: flex</code> sur le <strong>parent</strong> : ses enfants directs deviennent des éléments flex, <strong>quel que soit leur <code>display</code> d'origine</strong> (block, inline…) ;</li>
+      <li><code>justify-content</code> aligne sur l'<strong>axe principal</strong> : ↔ <strong>horizontal</strong> par défaut (<code>flex-direction: row</code>) ;</li>
+      <li><code>align-items</code> aligne sur l'<strong>axe secondaire</strong> : ↕ <strong>vertical</strong> par défaut ;</li>
+      <li>⚠ en <code>flex-direction: column</code>, les deux axes <strong>s'inversent</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- 4.1 justify-content -->
+  <article class="demo" id="d-justify">
+    <h3>4.1 – Horizontal : <code>justify-content</code> sur le parent</h3>
+    <div class="controls">
+      <label><code>.parent</code> { display:flex; justify-content:
+        <select data-target=".x-flexh" data-sel=".parent" data-prop="justify-content">
+          <option value="flex-start">flex-start</option>
+          <option value="center" data-note="center : les enfants (qu'ils soient block ou inline à l'origine !) sont centrés sur l'axe principal.">center</option>
+          <option value="flex-end">flex-end</option>
+          <option value="space-between" data-note="space-between : espace égal ENTRE les éléments, rien aux bords.">space-between</option>
+          <option value="space-around" data-note="space-around : chaque élément a le même espace de chaque côté (donc demi-espace aux bords).">space-around</option>
+          <option value="space-evenly" data-note="space-evenly : tous les espaces sont égaux, bords compris.">space-evenly</option>
+        </select> }
+      </label>
+      <label class="chk"><input type="checkbox" data-target=".x-flexh .last" data-sel=".dernier" data-css="margin-left:auto"
+        data-note-on="Astuce : margin-left:auto sur un enfant flex le pousse tout à droite (typique : logo à gauche, bouton « Connexion » à droite)."> <code>margin-left:auto</code> sur le dernier</label>
+    </div>
+    <div class="stage flex x-flexh" data-badge>
+      <div class="item">A</div><div class="item">B</div><div class="item last">C</div>
+    </div>
+    <p class="note">Dans un conteneur flex, le <code>display</code> d'origine des enfants n'a plus d'importance.</p>
+    <pre class="code"></pre>
+  </article>
+
+  <!-- 4.2 align-items -->
+  <article class="demo" id="d-alignitems">
+    <h3>4.2 – Vertical : <code>align-items</code> sur le parent</h3>
+    <div class="controls">
+      <label>flex-direction:
+        <select data-target=".x-flexv" data-sel=".parent" data-prop="flex-direction">
+          <option value="row">row</option>
+          <option value="column" data-note="⚠ En column, les axes s'inversent : justify-content agit à la VERTICALE et align-items à l'HORIZONTALE !">column</option>
+        </select>
+      </label>
+      <label>align-items:
+        <select data-target=".x-flexv" data-sel=".parent" data-prop="align-items">
+          <option value="stretch" data-note="stretch (défaut) : les enfants sans hauteur fixée s'étirent sur toute la hauteur du parent.">stretch</option>
+          <option value="flex-start">flex-start</option>
+          <option value="center" data-note="center : alignement sur l'axe secondaire (vertical en row). C'est LA méthode moderne pour centrer verticalement.">center</option>
+          <option value="flex-end">flex-end</option>
+          <option value="baseline" data-note="baseline : les enfants alignent la première ligne de leur texte – utile quand les tailles de police diffèrent.">baseline</option>
+        </select>
+      </label>
+      <label>justify-content:
+        <select data-target=".x-flexv" data-sel=".parent" data-prop="justify-content">
+          <option value="flex-start">flex-start</option>
+          <option value="center" data-note="justify-content:center + align-items:center = centrage parfait dans les deux axes.">center</option>
+          <option value="space-between">space-between</option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" data-target=".x-flexv .b" data-sel=".item-b" data-css="align-self:flex-end"
+        data-note-on="align-self permet à UN enfant de s'aligner différemment des autres."> <code>align-self: flex-end</code> sur B</label>
+    </div>
+    <div class="stage flex x-flexv tall" data-badge>
+      <div class="item">A</div><div class="item b big-font">B</div><div class="item">C<br>2 lignes</div>
+    </div>
+    <p class="note"></p>
+    <pre class="code"></pre>
+  </article>
+
+  <!-- 4.3 centrage parfait -->
+  <article class="demo static" id="d-centre">
+    <h3>4.3 – Centrage parfait (horizontal + vertical)</h3>
+    <div class="methods">
+      <figure><div class="m m-flex"><div class="dot">●</div></div>
+        <pre class="code">.parent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}</pre><figcaption>Flexbox – la référence : une propriété par axe</figcaption></figure>
+      <figure><div class="m m-auto"><div class="dot">●</div></div>
+        <pre class="code">.parent { display: flex; }
+.enfant { margin: auto; }</pre><figcaption>margin:auto dans un flex : marche aussi en vertical !</figcaption></figure>
+      <figure><div class="m m-abs"><div class="dot">●</div></div>
+        <pre class="code">.parent { position: relative; }
+.enfant {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+}</pre><figcaption>Sans flexbox : position absolue – pour superposer (badge, modale…), voir 2.4 et 3.6</figcaption></figure>
+    </div>
+  </article>
+</section>
+
+<!-- =========================================================
+     5. AIDE-MÉMOIRE
+     ========================================================= -->
+<section id="s5">
+  <h2><span class="num">5</span> Aide-mémoire : quel cas, quelle technique ?</h2>
+
+  <!-- 4.1 arbre de décision -->
+  <article class="demo static" id="arbre">
+    <h3>5.1 – Arbre de décision : réponds aux questions</h3>
+    <nav class="tree-path" id="treePath" aria-label="Chemin parcouru"></nav>
+    <div class="tree-card" id="treeCard" aria-live="polite"></div>
+    <details class="tree-full">
+      <summary>Voir l'arbre complet</summary>
+      <div id="treeFull"></div>
+    </details>
+  </article>
+
+  <h3>5.2 – Tableau récapitulatif</h3>
+  <div class="table-wrap">
+  <table class="recap cheat">
+    <thead><tr><th>Je veux aligner…</th><th>↔ Horizontalement</th><th>↕ Verticalement</th><th>Où écrire la règle ?</th></tr></thead>
+    <tbody>
+      <tr><td>du <strong>texte</strong>, un lien, une icône, une image <span class="t-inline">inline</span></td><td><code>text-align: center</code></td><td><code>vertical-align: middle</code> (par rapport à la ligne)</td><td>↔ sur le <strong>parent</strong><br>↕ sur <strong>l'élément</strong></td></tr>
+      <tr><td>un élément <span class="t-ib">inline-block</span> (bouton, carte…)</td><td><code>text-align</code></td><td><code>vertical-align</code></td><td>↔ parent · ↕ élément</td></tr>
+      <tr><td>un <span class="t-block">bloc</span> avec une largeur</td><td><code>margin: 0 auto</code> (gauche : <code>margin-right:auto</code>, droite : <code>margin-left:auto</code>)</td><td>flex sur le parent ou position absolue</td><td>↔ sur <strong>l'élément</strong></td></tr>
+      <tr><td>un <span class="t-block">bloc</span> sans largeur connue</td><td><code>width: fit-content; margin: 0 auto</code> ou flex</td><td>flex sur le parent</td><td>élément / parent</td></tr>
+      <tr><td>une <strong>seule ligne</strong> de texte dans une boîte de hauteur fixe</td><td><code>text-align: center</code></td><td><code>line-height</code> = <code>height</code></td><td>sur la boîte</td></tr>
+      <tr><td><strong>plusieurs lignes</strong> de texte dans une boîte de hauteur fixe</td><td><code>text-align: center</code></td><td>pas de <code>height</code> + <code>padding</code> (ou flexbox, voir ch. 4)</td><td>sur la boîte</td></tr>
+      <tr><td>une <strong>image</strong> seule dans un cadre</td><td><code>text-align:center</code> sur le parent <em>ou</em> <code>display:block; margin:0 auto</code></td><td>flex sur le parent</td><td>—</td></tr>
+      <tr><td><strong>plusieurs éléments</strong> côte à côte</td><td>parent : <code>display:flex; justify-content:…</code></td><td>parent : <code>align-items:…</code></td><td>sur le <strong>parent</strong></td></tr>
+      <tr><td>un seul enfant flex différemment des autres</td><td><code>margin-left: auto</code> (pousse à droite)</td><td><code>align-self: …</code></td><td>sur <strong>l'enfant</strong></td></tr>
+      <tr><td>un élément <strong>superposé</strong> (badge, pop-up)</td><td><code>left:50%</code> + <code>translateX(-50%)</code></td><td><code>top:50%</code> + <code>translateY(-50%)</code></td><td>enfant <code>absolute</code>, parent <code>relative</code></td></tr>
+      <tr><td>le contenu d'une <strong>cellule de tableau</strong></td><td><code>text-align</code></td><td><code>vertical-align: middle</code></td><td>sur le <code>&lt;td&gt;</code> / <code>display:table-cell</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="rule warn">
+    <p><strong>Les 6 erreurs les plus fréquentes</strong></p>
+    <ol>
+      <li><code>text-align</code> mis sur l'image au lieu du <strong>parent</strong>.</li>
+      <li><code>margin: auto</code> sur un bloc <strong>sans largeur</strong> (ou sur un élément <strong>inline</strong>).</li>
+      <li><code>vertical-align</code> sur un <strong>bloc</strong> (sans effet).</li>
+      <li><code>width</code> / <code>height</code> sur un élément <strong>inline</strong> (ignorés).</li>
+      <li>Oublier <code>position: relative</code> sur le parent d'un élément <code>absolute</code>.</li>
+      <li>Oublier qu'en <code>flex-direction: column</code>, <code>justify-content</code> et <code>align-items</code> échangent leurs axes.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- =========================================================
+     6. QUIZ
+     ========================================================= -->
+<section id="s6">
+  <h2><span class="num">6</span> Quiz : cas de figure</h2>
+  <p>Pour chaque situation, choisis la bonne solution. L'explication s'affiche après ta réponse.</p>
+  <div id="quiz"></div>
+  <p class="score" id="score"></p>
+</section>
+
+<!-- =========================================================
+     7. DÉFIS
+     ========================================================= -->
+<section id="s7">
+  <h2><span class="num">7</span> Défis : écris ton CSS</h2>
+  <p>Écris le CSS dans l'éditeur : le résultat s'affiche en direct à droite. Clique sur <strong>Vérifier</strong> : le programme mesure la position réelle des éléments.</p>
+  <div class="challenge-tabs" id="chTabs"></div>
+  <div class="challenge">
+    <div class="ch-left">
+      <h3 id="chTitle"></h3>
+      <p id="chText"></p>
+      <details><summary>HTML du défi</summary><pre class="code" id="chHtml"></pre></details>
+      <textarea id="chCss" spellcheck="false"></textarea>
+      <div class="ch-buttons">
+        <button id="chCheck" class="primary">Vérifier</button>
+        <button id="chReset">Réinitialiser</button>
+        <button id="chHint">Indice</button>
+        <button id="chSol">Solution</button>
+      </div>
+      <p id="chResult" class="ch-result"></p>
+    </div>
+    <iframe id="chFrame" title="Résultat du défi"></iframe>
+  </div>
+</section>
+
+</main>
+
+<footer>Module 293 · CSS approfondi · Projet didactique « Alignement »</footer>
+
+<script src="scripts/script.js"></script>
+<script src="scripts/arbre.js"></script>
+</body>
+</html>

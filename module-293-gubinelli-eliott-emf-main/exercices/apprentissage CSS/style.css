@@ -1,0 +1,36 @@
+body {
+    background: linear-gradient(90deg, #8360c3, aqua);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+    border-top: 3px violet solid;
+    border-bottom: 3px lavender solid;
+    border-left: 3px lightskyblue solid;
+    border-right: 3px darkcyan solid;
+    padding: 100px;
+    border-radius: 90px 90px 90px 90px;
+}
+
+p {
+    font-size: larger;
+    font-size: 2em;
+    font-weight: 300;
+}
+
+.p1 {
+    text-align: center;
+    font-style: italic;
+    color: blueviolet;
+}
+.p1:active{
+    color: gold;
+}
+
+.p2:hover {
+    text-decoration: line-through;
+}
+
+#img1 {
+    width: 500px;
+}

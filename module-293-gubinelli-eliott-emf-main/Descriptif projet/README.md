@@ -1,18 +1,18 @@
 # Module 293 : Descriptif de projet
 Nom et prénom de l'apprenti(e) : 
-_Votre nom et prénom_
+Gubinelli Eliott
 
 ## Nom du projet
-_Titre de votre projet_
+Motorculture
 
 ## Pourquoi ce thème 
-_Explication du choix du sujet et pourquoi ce choix_
+car j'aime bien parler des voitures surtout les différents styles.
 
 ## Quels seront les aspects du thème abordés dans le site
-_Listez tous les aspects du thème abordé_
+les styles de voitures: hypercars, supercars, drifteuses, voitures de piste, voiture de rue, tunning. Et puis les marques importantes dans chaques styles: mercedes, koennigsegg... Et enfin tout ce qui concerne les voitures: chevaux, matériaux, moteurs...
 
 ## Quel est le public cible ?
-_Expliquez qui va utiliser votre site_
+des gens qui veulent se renseigner sur les voitures, les différents style, marques, catégories.
 
 # Mes commentaires
-_Expliquez comment vous imaginez votre site, vos questionnement et incertitudes, les possibilités d'extension._
+j'imagine mon site asser simpliste, pas trop de détails et beaucoup d'image avec peu de texte, je ne suis pas sur d'avoir le temps de tout faire et de vraiment réussir à tout présenter comme je le veux par rapport aux images

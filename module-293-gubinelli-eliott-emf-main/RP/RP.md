@@ -76,7 +76,13 @@ On peux utiliser `border-collapse` pour coller les cases du tableau. On peux aus
 ```html
 <head>
     <style>
-     table {
+        body {
+            background-color: #93bbfa;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+        }
+
+        table {
             margin: 5px auto;
             width: 60%;
         }
@@ -123,14 +129,84 @@ video est exactement la même chose mais pour les vidéos. `controls` affiche le
 ## CSS
 ### Présentation du langage CSS et des concepts clés
 ### Où déclarer le CSS
+pour activer un fichier CSS à un fichier htmls, il faut alles dans le head du html et mettre:
+```html
+<head>
+    <link href="style.css" rel="stylesheet">
+</head>
+```
 #### Inline
-#### En-tête <head>
+les éléments inline se place sur la même ligne, il n'y a pas de retoure à la ligne, comme a, img, audio... Cela peut être changé dans le fichier CSS en faisant:
+```css
+a{
+    display: block;
+}
+```
+inline-block, block
+#### En-tête 
 #### Fichier 
 ### Sélecteurs
 #### Balises
+pour appliquer un sytle sur une balise via CSS il faut faire pour exemple:
+```CSS
+h1 {
+    color: aqua;
+}
+```
+Là, je choisis tout les h1 et je leurs applique la couleur aqua.
+_span, em, strong_
 #### Identifiants
+les identifiant servent pour choisir qu'une seule balise  et qui la plupart du temps sur un élément unique comme une image. il ne peux être utilisé qu'une fois et se déclare comme ça dans le html:
+```html
+<body>
+    <img id="img1" src="../defisHTML/Défi 1/image1.webp">
+</body>
+```
+puis il est utilisé comme ça dans le CSS:
+```css
+#img1 {
+    width: 100px;
+}
+```
 #### Classes
+class est très proche de id mais il peut y en avoir plusieurs différents et est plus utiliser pour des p ou h1 par exemple. Il se déclare comme ça dans le html:
+```html
+<body>
+    <p class="p2">et encore un pour finir</p>
+</body>
+```
+et il est utilisé comme ça dans le CSS:
+```css
+.p2 {
+    text-align: center;
+}
+```
 #### Autres
+hover fait que un style s'applique quand l'utilisateur survole l'élément avec sa souris. active sert à appliquer style lorsque l'utilisateur clique sur un élément. focus fait la même chose mais quand un élément est séléctioné. visited est aussi la même chose mais la c'est une fois que l'utilisateur a visité un lien pour exemple. Ils 'appliquent comme ça:
+```css
+h1:hover{
+    border-right: 3px darkcyan solid;
+}
+
+p:active{
+    text-align: center;
+}
+
+p:focus{
+    color: gold;
+}
+
+a:visited{
+    font-style: italic;
+}
+```
+ensuite il y a le sélécteur universel (*) qui sert à tout séléctionner.
+```css
+* {
+    color: blue;
+}
+```
+a b, a + b
 ### Polices
 ### Unités et tailles
 #### Unités relatives
