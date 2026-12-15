@@ -1,0 +1,360 @@
+/* ---------------- VARIABLES ---------------- */
+:root {
+  /* couleurs générales */
+  --color-bg: #f4f2f7;
+  --color-text: #1e1e1e;
+  --color-surface: #ffffff;
+  --color-border: #ebe6f4;
+  --color-header-border: #e5e1ee;
+  --color-input-border: #d9d9d9;
+
+  /* violet (accent) */
+  --color-accent: #6f4aa8;
+  --color-accent-dark: #4b2e78;
+  --color-accent-light: #efe9fb;
+  --color-accent-light-border: #e0d6f6;
+  --color-control-bg: #f7f4fd;
+  --color-control-border: #d8cdef;
+
+  /* vert (valeur par défaut) */
+  --color-default: #22c55e;
+  --color-default-bg: #ecfdf5;
+  --color-default-text: #166534;
+  --color-default-badge: #bbf7d0;
+
+  /* items de la démo */
+  --color-item: #f4a133;
+  --color-item-border: #c77712;
+  --color-item-text: #1b1204;
+
+  /* bloc de code */
+  --code-bg: #121018;
+  --code-text: #dcd7ea;
+  --code-border: none;
+
+  /* coloration syntaxique (VS Code Dark+) */
+  --tok-sel: #DCDCAA;    /* sélecteurs -> même teinte que fonctions Dark+ */
+  --tok-prop: #7dd3fc;   /* propriétés -> couleur "keyword" */
+  --tok-val: #d58565;    /* valeurs -> couleur "string" */
+  --tok-com: #6A9955;    /* commentaires */
+  --tok-brace: #D4D4D4;  /* gris clair (couleur texte par défaut Dark+) */
+
+  /* bordures */
+  --border-card: 2px solid var(--color-border);
+
+  /* arrondis */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  /* ombres */
+  --shadow-sm: 0 6px 14px rgba(30, 0, 80, .06);
+  --shadow-card: 0 8px 20px rgba(30, 0, 80, .08);
+
+  /* espacements */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-card: 14px;
+  --space-lg: 16px;
+
+  /* typographie */
+  --font-size-h2: 1.05rem;
+}
+
+/* Variante fond blanc / Light Modern pour impression des cartes :
+   décommenter ce bloc pour écraser les variables du code */
+/*
+:root {
+  --code-bg: #f8f8f8;
+  --code-text: #1e1e1e;
+  --code-border: 1px solid #e1e4e8;
+
+  --tok-sel: #8d5c37;
+  --tok-prop: #0f53a7;
+  --tok-val: #8A2C2C;
+  --tok-com: #4fc428;
+  --tok-brace: #2B2B2B;
+}
+*/
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+  text-align: center;
+  padding: 24px var(--space-md);
+  background: var(--color-surface);
+  border-bottom: 3px solid var(--color-header-border);
+}
+header h1 { margin: 0 0 6px; }
+header p { margin: 0; opacity: .7; }
+
+/* ---------------- TOOLBAR ---------------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 10px var(--space-md);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-pill);
+  padding: 6px var(--space-md);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+}
+
+.btn {
+  padding: 6px var(--space-md);
+  border-radius: var(--radius-pill);
+  border: var(--border-card);
+  background: var(--color-surface);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.btn:active { transform: translateY(1px); }
+
+select, input {
+  padding: 6px var(--space-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-input-border);
+  background: var(--color-surface);
+  min-width: 0;
+  width: 100%;
+}
+
+/* ---------------- LAYOUT ---------------- */
+/* colonne gauche fixe + colonne droite flexible */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) 1fr;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+}
+
+/* ---------------- PANEL GAUCHE ---------------- */
+.panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: var(--space-card);
+  box-shadow: var(--shadow-card);
+  border: var(--border-card);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.panel h2 {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--font-size-h2);
+  display: inline-block;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-accent-light);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-accent-light-border);
+}
+
+/* grille de contrôles */
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.controls-grid label {
+  display: grid;
+  gap: var(--space-xs);
+  background: var(--color-control-bg);
+  padding: 6px var(--space-sm);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--color-control-border);
+  min-width: 0;
+}
+
+
+/* contrôle par défaut flexbox (spécificité + forte) */
+.controls-grid label.is-default {
+  border-color: var(--color-default) !important;
+  background: var(--color-default-bg) !important; /* <-- important aussi */
+}
+
+.controls-grid label.is-default select {
+  border-color: var(--color-default) !important;
+  color: var(--color-default-text) !important;
+  font-weight: 700;
+}
+
+/* petit badge "défaut" */
+.controls-grid label.is-default::after {
+  content: "défaut";
+  justify-self: start;
+  font-size: .75rem;
+  color: var(--color-default-text);
+  background: var(--color-default-badge);
+  border: 1px solid var(--color-default);
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  width: fit-content;
+}
+
+
+/* ---------------- COLONNE DROITE ---------------- */
+/* IMPORTANT : minmax(0,1fr) empêche la colonne de s'élargir */
+.rightCol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+  min-width: 0; /* grid item peut rétrécir */
+}
+
+/* cartes droites */
+.codeArea,
+.demoArea {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: var(--space-card);
+  box-shadow: var(--shadow-card);
+  border: var(--border-card);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+  min-width: 0;  /* essentiel en grid */
+}
+
+.codeArea h2,
+.demoArea h2 {
+  margin: 0;
+  font-size: var(--font-size-h2);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+  width: fit-content;
+}
+
+/* zone résultat :
+   overflow-x:auto => min-width:0 en grid, donc pas d'élargissement
+   padding-right => place visible pour voir déborder */
+.demoArea {
+  overflow-x: auto;
+  padding-right: 180px;
+}
+
+/* ---------------- DEMO FLEX ---------------- */
+/* container cible : largeur FIXE, jamais max-content */
+.demo {
+  background: var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-sm);
+  border: 3px solid var(--color-accent-dark);
+
+  display: flex;
+  gap: var(--space-sm);          /* écrasé par JS */
+
+  height: 300px;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  overflow: visible; /* items peuvent dépasser du violet */
+}
+
+/* items : pas de min-width bloquante => flex-basis visible */
+.item {
+  background: var(--color-item);
+  border: 2px solid var(--color-item-border);
+  border-radius: var(--radius-sm);
+
+  min-width: 0;
+  min-height: 50px;
+  padding: 6px 10px;
+
+  display: grid;
+  place-items: center;
+  color: var(--color-item-text);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+/* hauteurs initiales différentes */
+.item:nth-child(1) { min-height: 60px; }
+.item:nth-child(2) { min-height: 80px; }
+.item:nth-child(3) { min-height: 70px; }
+.item:nth-child(4) { min-height: 100px; }
+.item:nth-child(5) { min-height: 90px; }
+.item:nth-child(6) { min-height: 80px; }
+
+.item.is-target {
+  outline: 3px dashed #fff;
+  outline-offset: 2px;
+}
+
+/* ---------------- CODE ---------------- */
+.code {
+  margin: 0;
+  padding: 10px var(--space-md);
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: var(--code-border);
+  border-radius: var(--radius-sm);
+  font-size: .9rem;
+  line-height: 1.35;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.code.is-hidden { display: none; }
+
+/* --- Coloration syntaxique (voir variables --tok-*) --- */
+.tok-sel   { color: var(--tok-sel); }
+.tok-prop  { color: var(--tok-prop); }
+.tok-val   { color: var(--tok-val); }
+.tok-com   { color: var(--tok-com); font-style: italic; }
+.tok-brace { color: var(--tok-brace); }
+
+
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 1100px) {
+  .rightCol {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+  .demoArea {
+    padding-right: 100px;
+  }
+}
